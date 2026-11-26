@@ -161,3 +161,142 @@ if (modulo) {
     }
   });
 }
+
+// =====================================================
+// Animazioni: parallax, comparsa allo scorrimento, contatori
+// Si attivano solo se il visitatore non ha chiesto di ridurre il movimento.
+// =====================================================
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.documentElement.classList.add("anim");
+
+  // Barra di avanzamento
+  const barra = document.createElement("div");
+  barra.className = "progresso";
+  document.body.appendChild(barra);
+
+  // Elementi che compaiono scorrendo (con ritardo a cascata tra fratelli)
+  const GRUPPI = [
+    [".titolo-xl:not(.hero h1)", "testo", false],
+    [".arco", "arco", true],
+    [".vetro__pannello", "zoom", false],
+    [".servizio__intro", "sinistra", false],
+    [".servizio__lista li", "su", true],
+    [".servizio__titolo", "su", false],
+    [".fasi li", "su", true],
+    [".faq details", "su", true],
+    [".altri__lista li", "su", true],
+    [".cartellino", "destra", false],
+    [".contatti__testo > p, .contatti__numero, .contatti__dati", "su", true],
+    [".modulo", "destra", false],
+    [".banda-cta__numero, .banda-cta__azioni", "su", true],
+    [".pagina-hero__testo > p, .pagina-hero__azioni", "su", true],
+    [".piede__in > *", "su", true],
+    [".archi > .titolo-xl", "testo", false],
+  ];
+  const daOsservare = new Set();
+  GRUPPI.forEach(([sel, tipo, cascata]) => {
+    document.querySelectorAll(sel).forEach((el) => {
+      if (el.dataset.anim) return;
+      el.dataset.anim = tipo;
+      if (cascata) {
+        const fratelli = [...el.parentElement.children].filter((f) => f.matches(sel));
+        el.style.setProperty("--d", Math.max(0, fratelli.indexOf(el)));
+      }
+      daOsservare.add(el);
+    });
+  });
+
+  // Prezzi che contano fino al valore
+  const formatta = (n) => n.toLocaleString("it-IT");
+  const conta = (el) => {
+    const nodo = [...el.childNodes].reverse().find((n) => n.nodeType === 3 && /\d/.test(n.textContent));
+    if (!nodo) return;
+    const originale = nodo.textContent;
+    const fine = parseInt(originale.replace(/\D/g, ""), 10);
+    const inizio = performance.now();
+    const durata = 1400;
+    const passo = (t) => {
+      const p = Math.min(1, (t - inizio) / durata);
+      const v = Math.round(fine * (1 - Math.pow(1 - p, 3)));
+      nodo.textContent = originale.replace(/[\d.]+/, formatta(v));
+      if (p < 1) requestAnimationFrame(passo); else nodo.textContent = originale;
+    };
+    requestAnimationFrame(passo);
+  };
+  document.querySelectorAll(".cartellino__prezzo").forEach((el) => daOsservare.add(el));
+
+  // I titoli "svelati" sono invisibili finché non compaiono, quindi il browser
+  // non li vedrebbe entrare: si osserva il loro contenitore.
+  const perContenitore = new Map();
+  const osservatore = new IntersectionObserver((voci) => {
+    voci.forEach((v) => {
+      if (!v.isIntersecting) return;
+      const elementi = [v.target, ...(perContenitore.get(v.target) || [])];
+      elementi.forEach((el) => {
+        el.classList.add("vista");
+        if (el.classList.contains("cartellino__prezzo")) conta(el);
+      });
+      osservatore.unobserve(v.target);
+    });
+  }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
+  daOsservare.forEach((el) => {
+    if (el.dataset.anim === "testo") {
+      const c = el.parentElement;
+      if (!perContenitore.has(c)) perContenitore.set(c, []);
+      perContenitore.get(c).push(el);
+      osservatore.observe(c);
+    } else {
+      osservatore.observe(el);
+    }
+  });
+
+  // Parallax sulle foto grandi
+  const fotoParallax = [...document.querySelectorAll(".hero__foto, .pagina-hero__foto, .vetro__foto, .contatti__foto")];
+  fotoParallax.forEach((img) => img.setAttribute("data-parallax", ""));
+  const heroTesto = document.querySelector(".hero__testo");
+
+  let ultimoY = window.scrollY;
+  let inAttesa = false;
+  const aggiorna = () => {
+    inAttesa = false;
+    const y = window.scrollY;
+    const h = window.innerHeight;
+
+    const totale = document.documentElement.scrollHeight - h;
+    barra.style.transform = `scaleX(${totale > 0 ? y / totale : 0})`;
+
+    fotoParallax.forEach((img) => {
+      const r = img.parentElement.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > h + 100) return;
+      const centro = r.top + r.height / 2 - h / 2;
+      img.style.setProperty("--py", `${(-centro * 0.18).toFixed(1)}px`);
+    });
+
+    if (heroTesto && y < h * 1.2) {
+      heroTesto.style.setProperty("--ty", `${(y * 0.35).toFixed(1)}px`);
+      heroTesto.style.setProperty("--op", Math.max(0, 1 - y / (h * 0.7)).toFixed(3));
+    }
+
+    // Header: si nasconde scendendo, ricompare risalendo
+    const menuAperto = document.getElementById("menu").classList.contains("aperto");
+    if (!menuAperto && y > 400 && y > ultimoY + 4) testata.classList.add("nascosta");
+    else if (y < ultimoY - 4 || y <= 400) testata.classList.remove("nascosta");
+    ultimoY = y;
+  };
+  window.addEventListener("scroll", () => {
+    if (!inAttesa) { inAttesa = true; requestAnimationFrame(aggiorna); }
+  }, { passive: true });
+  window.addEventListener("resize", aggiorna);
+  aggiorna();
+
+  // Esploratore: la scheda sfuma quando cambia servizio
+  const scheda = document.querySelector(".esplora__scheda");
+  if (scheda) {
+    document.querySelectorAll("#esplora-prec, #esplora-succ, #esplora-lista button, #esplora-tab button, [data-vai]").forEach((b) =>
+      b.addEventListener("click", () => {
+        scheda.classList.add("cambia");
+        setTimeout(() => scheda.classList.remove("cambia"), 180);
+      }, true)
+    );
+  }
+}
