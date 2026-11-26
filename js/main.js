@@ -166,8 +166,11 @@ if (modulo) {
 // Animazioni: parallax, comparsa allo scorrimento, contatori
 // Si attivano solo se il visitatore non ha chiesto di ridurre il movimento.
 // =====================================================
-if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+const movimentoRidotto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+{
+  // Con "riduci movimento" attivo restano solo dissolvenze leggere, senza spostamenti
   document.documentElement.classList.add("anim");
+  if (movimentoRidotto) document.documentElement.classList.add("anim-ridotta");
 
   // Barra di avanzamento
   const barra = document.createElement("div");
@@ -234,7 +237,7 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const elementi = [v.target, ...(perContenitore.get(v.target) || [])];
       elementi.forEach((el) => {
         el.classList.add("vista");
-        if (el.classList.contains("cartellino__prezzo")) conta(el);
+        if (el.classList.contains("cartellino__prezzo") && !movimentoRidotto) conta(el);
       });
       osservatore.unobserve(v.target);
     });
@@ -251,7 +254,7 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   });
 
   // Parallax sulle foto grandi
-  const fotoParallax = [...document.querySelectorAll(".hero__foto, .pagina-hero__foto, .vetro__foto, .contatti__foto")];
+  const fotoParallax = movimentoRidotto ? [] : [...document.querySelectorAll(".hero__foto, .pagina-hero__foto, .vetro__foto, .contatti__foto")];
   fotoParallax.forEach((img) => img.setAttribute("data-parallax", ""));
   const heroTesto = document.querySelector(".hero__testo");
 
@@ -272,7 +275,7 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       img.style.setProperty("--py", `${(-centro * 0.18).toFixed(1)}px`);
     });
 
-    if (heroTesto && y < h * 1.2) {
+    if (heroTesto && !movimentoRidotto && y < h * 1.2) {
       heroTesto.style.setProperty("--ty", `${(y * 0.35).toFixed(1)}px`);
       heroTesto.style.setProperty("--op", Math.max(0, 1 - y / (h * 0.7)).toFixed(3));
     }

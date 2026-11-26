@@ -219,7 +219,7 @@ def testa(titolo, descrizione, immagine):
   <meta property="og:image" content="{immagine}">
   <link rel="icon" type="image/png" href="img/favicon.png">
   <link rel="preload" as="font" type="font/woff2" href="fonts/archivo.woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body class="sottopagina">
 
@@ -291,7 +291,7 @@ def piede():
   {WA_ICON}
 </a>
 
-<script src="js/main.js"></script>
+<script src="js/main.js?v=4"></script>
 </body>
 </html>
 """

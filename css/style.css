@@ -244,7 +244,7 @@ h1, h2, h3, h4, p { margin: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  *, *::before, *::after { animation: none !important; }
 }
 
 /* ===== Tablet ===== */
@@ -451,3 +451,13 @@ h1, h2, h3, h4, p { margin: 0; }
 @media (max-width: 680px) {
   .scorri { bottom: 18px; }
 }
+
+/* Movimento ridotto: niente spostamenti, solo dissolvenza */
+.anim-ridotta [data-anim], .anim-ridotta [data-anim="testo"] { transform: none !important; clip-path: none !important; transition: opacity .8s ease !important; }
+.anim-ridotta [data-anim="testo"] { opacity: 0; }
+.anim-ridotta [data-anim].vista { opacity: 1; }
+.anim-ridotta .fasi li { border-top-color: var(--grafite); }
+.anim-ridotta .fasi li:last-child { border-top-color: var(--rame); }
+.anim-ridotta .fasi li::after { display: none; }
+.anim-ridotta .testata.nascosta { transform: none; }
+.anim-ridotta .esplora__foto img { transform: none; transition: opacity .6s ease; }
