@@ -1,6 +1,13 @@
 /* IB Impianti di Angelo Ibara
    Colori dal logo: rosso rame e arancio (corrente, calore), azzurro (acqua, freddo),
    grigio lamiera dell'insegna. */
+/* Carattere Archivo ospitato sul sito (licenza SIL OFL, vedi fonts/OFL-archivo.txt) */
+@font-face {
+  font-family: "Archivo";
+  src: url("../fonts/archivo.woff2") format("woff2-variations"), url("../fonts/archivo.woff2") format("woff2");
+  font-weight: 100 900; font-stretch: 62% 125%; font-style: normal; font-display: swap;
+}
+
 :root {
   --rame: #d9342b;
   --rame-scuro: #a8231c;
@@ -280,3 +287,103 @@ h1, h2, h3, h4, p { margin: 0; }
   .modulo__azioni .btn { width: 100%; }
   .piede__in { grid-template-columns: 1fr; }
 }
+
+/* =====================================================
+   Pagine dei servizi e pagina privacy
+   ===================================================== */
+[data-colore="rame"]    { --c: var(--rame);    --c-scuro: var(--rame-scuro); }
+[data-colore="arancio"] { --c: var(--arancio); --c-scuro: #b9560c; }
+[data-colore="acqua"]   { --c: var(--acqua);   --c-scuro: var(--acqua-scuro); }
+[data-colore="lamiera"] { --c: var(--lamiera); --c-scuro: #3c3f43; }
+[data-colore="grafite"] { --c: var(--grafite); --c-scuro: #16181b; }
+
+.pagina-hero { position: relative; min-height: 78svh; display: flex; align-items: flex-end; overflow: hidden; color: #fff; }
+.pagina-hero__foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pagina-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,22,26,.6) 0%, rgba(20,22,26,.2) 35%, rgba(20,22,26,.75) 100%); }
+.pagina-hero__testo { position: relative; z-index: 1; width: 100%; max-width: 1280px; margin: 0 auto; padding: 140px var(--gutter) 64px; }
+.pagina-hero h1 { color: #fff; font-size: clamp(2.6rem, 8vw, 6.5rem); max-width: 14ch; animation: entra 1s cubic-bezier(.2,.7,.2,1) both; }
+.pagina-hero__testo > p { margin-top: 18px; font-size: clamp(1rem, 1.6vw, 1.2rem); max-width: 36em; }
+.pagina-hero__azioni { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.pagina-hero::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: var(--c); z-index: 2; }
+
+.briciole { font-size: .9rem; margin-bottom: 22px; color: rgba(255,255,255,.8); }
+.briciole a { text-decoration: none; }
+.briciole a:hover { text-decoration: underline; }
+.briciole span { color: #fff; font-weight: 600; }
+.briciole--scuro { color: var(--testo-2); }
+.briciole--scuro span { color: var(--testo); }
+
+.servizio { padding: clamp(64px, 8vw, 110px) var(--gutter); }
+.servizio__in { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(36px, 6vw, 90px); }
+.servizio__intro { font-size: clamp(1.35rem, 2.3vw, 1.9rem); line-height: 1.3; font-weight: 600; font-stretch: 96%; color: var(--grafite); max-width: 22em; border-left: 6px solid var(--c); padding-left: 24px; }
+.servizio__titolo { font-size: 1rem; font-weight: 700; color: var(--testo-2); margin-bottom: 8px; }
+.servizio__lista { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 36px; }
+.servizio__lista li { padding: 20px 0; border-top: 1px solid var(--linea); }
+.servizio__lista h3 { font-size: 1.05rem; font-weight: 800; }
+.servizio__lista p { margin-top: 4px; color: var(--testo-2); font-size: .97rem; }
+
+.offerte--singola { grid-template-columns: 1fr; }
+.offerte--singola .offerta { grid-template-columns: 1fr auto; align-items: center; justify-items: stretch; }
+.offerte--singola .offerta > * { max-width: 1280px; }
+
+.faq { background: var(--carta); padding: clamp(64px, 8vw, 110px) var(--gutter); }
+.faq__in { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(30px, 6vw, 90px); align-items: start; }
+.faq__lista { border-top: 2px solid var(--grafite); }
+.faq details { border-bottom: 1px solid var(--linea); }
+.faq summary {
+  list-style: none; cursor: pointer; padding: 22px 44px 22px 0; position: relative;
+  font-weight: 700; font-size: 1.08rem; color: var(--grafite);
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: ""; position: absolute; right: 8px; top: 50%; width: 12px; height: 12px; margin-top: -8px;
+  border-right: 2px solid var(--grafite); border-bottom: 2px solid var(--grafite); transform: rotate(45deg); transition: transform .25s;
+}
+.faq details[open] summary::after { transform: rotate(-135deg); margin-top: -2px; }
+.faq details p { padding: 0 44px 24px 0; color: var(--testo-2); max-width: 40em; }
+
+.banda-cta { background: var(--c); color: #fff; padding: clamp(64px, 8vw, 110px) var(--gutter); }
+.banda-cta__in { max-width: 1280px; margin: 0 auto; }
+.banda-cta .titolo-xl { color: #fff; }
+.banda-cta__numero { display: inline-block; margin-top: 24px; font-size: clamp(2.6rem, 7vw, 5.5rem); font-weight: 850; font-stretch: 92%; letter-spacing: -.03em; line-height: 1; text-decoration: none; }
+.banda-cta__numero:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; }
+.banda-cta__azioni { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+
+.altri { padding: clamp(64px, 8vw, 110px) var(--gutter); max-width: calc(1280px + 2 * var(--gutter)); margin: 0 auto; }
+.altri__lista { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+.altri__lista a { display: block; text-decoration: none; color: var(--grafite); }
+.altri__lista img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 999px 999px 0 0; transition: transform .4s; }
+.altri__lista a:hover img { transform: translateY(-6px); }
+.altri__lista span { display: block; margin-top: 12px; font-weight: 800; font-size: .95rem; text-transform: uppercase; font-stretch: 95%; line-height: 1.15; border-top: 4px solid var(--c); padding-top: 10px; }
+
+.legale { padding: 130px var(--gutter) 90px; }
+.legale__in { max-width: 760px; margin: 0 auto; }
+.legale h1 { font-size: clamp(2.2rem, 6vw, 4rem); }
+.legale__agg { margin: 14px 0 40px; color: var(--testo-2); }
+.legale h2 { font-size: 1.2rem; font-weight: 800; margin: 36px 0 10px; }
+.legale p { color: var(--testo-2); }
+.legale a { color: var(--acqua-scuro); }
+.sottopagina .testata { background: rgba(36,39,44,.94); }
+
+/* Link "Scopri di più" nell'esploratore */
+.esplora__link { order: 3; margin-top: 12px; font-weight: 700; font-size: .95rem; color: var(--grafite); text-underline-offset: 4px; align-self: flex-start; }
+
+@media (max-width: 1080px) {
+  .servizio__in, .faq__in { grid-template-columns: 1fr; }
+  .altri__lista { grid-template-columns: repeat(3, 1fr); }
+  .offerte--singola .offerta { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  .pagina-hero { min-height: 88svh; }
+  .pagina-hero__azioni .btn, .banda-cta__azioni .btn { width: 100%; }
+  .servizio__lista { grid-template-columns: 1fr; }
+  .altri__lista { grid-template-columns: repeat(2, 1fr); }
+  .legale { padding-top: 110px; }
+}
+[data-imp="elettrico"]    { --c: var(--rame); }
+[data-imp="idraulico"]    { --c: var(--acqua); }
+[data-imp="clima"]        { --c: var(--acqua); }
+[data-imp="fotovoltaico"] { --c: var(--arancio); }
+[data-imp="solare"]       { --c: var(--arancio); }
+[data-imp="sicurezza"]    { --c: var(--lamiera); }
+[data-imp="cancelli"]     { --c: var(--grafite); }

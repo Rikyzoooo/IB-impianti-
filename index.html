@@ -10,9 +10,7 @@
   <meta property="og:description" content="Impianti elettrici, idraulici, clima, fotovoltaico e sicurezza. Preventivo gratuito.">
   <meta property="og:image" content="img/foto/casa-sera.webp">
   <link rel="icon" type="image/png" href="img/favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/archivo.woff2" crossorigin>
   <link rel="preload" as="image" href="img/foto/casa-sera.webp">
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -89,6 +87,7 @@
     <p class="esplora__cat" id="esplora-cat"></p>
     <h3 id="esplora-titolo"></h3>
     <p id="esplora-testo"></p>
+    <a class="esplora__link" id="esplora-link" href="#">Scopri di più</a>
     <div class="esplora__azioni">
       <a class="btn btn--scuro-bordo" href="#contatti" id="esplora-cta">Chiedi un preventivo</a>
       <button class="freccia" id="esplora-prec" aria-label="Servizio precedente">
@@ -181,7 +180,7 @@
         </select>
       </label>
       <label>Descrivi il lavoro<textarea name="messaggio" rows="4" required placeholder="Es. vorrei installare un climatizzatore in camera da letto"></textarea></label>
-      <label class="consenso"><input type="checkbox" name="privacy" required><span>Acconsento all'uso dei miei dati per essere ricontattato.</span></label>
+      <label class="consenso"><input type="checkbox" name="privacy" required><span>Acconsento all'uso dei miei dati per essere ricontattato (<a href="privacy.html">informativa privacy</a>).</span></label>
       <p class="modulo__errore" id="errore" role="alert"></p>
       <div class="modulo__azioni">
         <button type="submit" class="btn btn--wa" data-via="whatsapp">Invia su WhatsApp</button>
@@ -203,12 +202,13 @@
     <div>
       <h4>Servizi</h4>
       <ul>
-        <li>Impianti elettrici</li>
-        <li>Idraulica e riscaldamento</li>
-        <li>Climatizzazione</li>
-        <li>Fotovoltaico e solare termico</li>
-        <li>Allarme e videosorveglianza</li>
-        <li>Cancelli automatici</li>
+        <li><a href="impianti-elettrici.html">Impianti elettrici</a></li>
+        <li><a href="idraulica-riscaldamento.html">Idraulica e riscaldamento</a></li>
+        <li><a href="climatizzazione.html">Climatizzazione</a></li>
+        <li><a href="fotovoltaico.html">Impianti fotovoltaici</a></li>
+        <li><a href="solare-termico.html">Solare termico</a></li>
+        <li><a href="allarme-videosorveglianza.html">Allarme e videosorveglianza</a></li>
+        <li><a href="cancelli-automatici.html">Cancelli automatici</a></li>
       </ul>
     </div>
     <div>
@@ -230,6 +230,7 @@
   </div>
   <div class="piede__fondo">
     <p>© <span id="anno"></span> IB Impianti di Angelo Ibara. P.IVA 06087770878, codice univoco KRRH6B9.</p>
+    <p><a href="privacy.html">Privacy</a></p>
     <p>Foto: Unsplash</p>
   </div>
 </footer>
