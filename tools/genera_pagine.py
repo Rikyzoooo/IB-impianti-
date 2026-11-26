@@ -4,13 +4,24 @@
 Uso (dalla cartella del sito):
     python3 tools/genera_pagine.py
 
-Per aggiungere la citta' a titoli e testi, scrivila qui sotto in CITTA
-(es. CITTA = "Catania") e rilancia lo script.
+Lo script crea anche: il blocco SEO della home (tra <!--SEO--> e <!--/SEO-->
+in index.html), sitemap.xml, robots.txt e 404.html.
+
+Da completare quando il cliente le conferma:
+- CITTA: es. "Catania". Compare in titoli, testi, indirizzo e dati per Google.
+- SITO:  l'indirizzo definitivo del sito, senza "/" finale
+         (es. "https://www.ibimpianti.it" quando ci sara' un dominio).
+Poi rilancia lo script.
 """
+import datetime
+import json
 from html import escape
 from pathlib import Path
+from urllib.parse import quote
 
 CITTA = ""  # da completare quando il cliente la conferma
+SITO = "https://rikyzoooo.github.io/IB-impianti-"
+NOME = "IB Impianti di Angelo Ibara"
 
 RADICE = Path(__file__).resolve().parent.parent
 TEL = "347 744 6410"
@@ -27,6 +38,7 @@ def a_citta(prefisso=" a "):
 SERVIZI = [
     {
         "file": "impianti-elettrici.html", "id": "elettrico", "colore": "rame", "foto": "elettrico",
+        "alt": "Elettricista che lavora su un contatore", 
         "nome": "Impianti elettrici", "breve": "Elettrico",
         "sottotitolo": "Impianti nuovi, rifacimenti, quadri e manutenzione per case, negozi e uffici.",
         "intro": "Dal singolo punto luce al rifacimento completo: realizziamo impianti elettrici sicuri e a norma, "
@@ -51,6 +63,7 @@ SERVIZI = [
     },
     {
         "file": "idraulica-riscaldamento.html", "id": "idraulico", "colore": "acqua", "foto": "idraulico",
+        "alt": "Tubazioni e contatore su un muro di mattoni", 
         "nome": "Idraulica e riscaldamento", "breve": "Idraulico",
         "sottotitolo": "Impianti idrici, scarichi, caldaie, radiatori e riscaldamento a pavimento.",
         "intro": "Realizziamo e manteniamo gli impianti che portano acqua e calore in casa: dal bagno nuovo "
@@ -76,6 +89,7 @@ SERVIZI = [
     },
     {
         "file": "climatizzazione.html", "id": "clima", "colore": "acqua", "foto": "clima",
+        "alt": "Termostato a parete per il controllo della temperatura", 
         "nome": "Climatizzazione", "breve": "Clima",
         "sottotitolo": "Climatizzatori e pompe di calore con installazione certificata F-GAS.",
         "intro": "Fresco d'estate e caldo d'inverno con un solo impianto. Installiamo climatizzatori con "
@@ -101,6 +115,7 @@ SERVIZI = [
     },
     {
         "file": "fotovoltaico.html", "id": "fotovoltaico", "colore": "arancio", "foto": "fotovoltaico",
+        "alt": "Installatore che monta pannelli fotovoltaici sul tetto", 
         "nome": "Impianti fotovoltaici", "breve": "Fotovoltaico",
         "sottotitolo": "Pannelli solari per produrre la corrente che usi in casa o nella tua attività.",
         "intro": "Un impianto fotovoltaico trasforma il sole in corrente elettrica e riduce la bolletta. "
@@ -124,6 +139,7 @@ SERVIZI = [
     },
     {
         "file": "solare-termico.html", "id": "solare", "colore": "arancio", "foto": "solare",
+        "alt": "Pannelli solari su un tetto al tramonto", 
         "nome": "Solare termico", "breve": "Solare termico",
         "sottotitolo": "Collettori solari che scaldano l'acqua sanitaria con il sole.",
         "intro": "Il solare termico usa il sole per scaldare l'acqua di casa e fa lavorare meno la caldaia.",
@@ -143,6 +159,7 @@ SERVIZI = [
     },
     {
         "file": "allarme-videosorveglianza.html", "id": "sicurezza", "colore": "lamiera", "foto": "sicurezza",
+        "alt": "Telecamere di videosorveglianza", 
         "nome": "Allarme e videosorveglianza", "breve": "Sicurezza",
         "sottotitolo": "Sistemi antintrusione e telecamere per casa, negozio e ufficio.",
         "intro": "Proteggi casa e attività con un allarme e telecamere installati su misura, "
@@ -164,6 +181,7 @@ SERVIZI = [
     },
     {
         "file": "cancelli-automatici.html", "id": "cancelli", "colore": "grafite", "foto": "cancelli",
+        "alt": "Ingresso di una villa moderna", 
         "nome": "Cancelli automatici", "breve": "Cancelli",
         "sottotitolo": "Motorizzazione di cancelli scorrevoli e a battente.",
         "intro": "Apri il cancello senza scendere dall'auto. Motorizziamo cancelli nuovi ed esistenti, "
@@ -205,21 +223,47 @@ OFFERTE = {
 WA_ICON = ('<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>')
 
 
-def testa(titolo, descrizione, immagine):
+def url(percorso=""):
+    return f"{SITO}/{percorso}"
+
+
+def json_ld(*oggetti):
+    return "\n".join(
+        '  <script type="application/ld+json">\n'
+        + json.dumps(o, ensure_ascii=False, indent=2).replace("</", "<\\/")
+        + "\n  </script>" for o in oggetti
+    )
+
+
+def meta_seo(titolo, descrizione, immagine, percorso, dati=(), indicizza=True):
+    """Tag per Google e per le anteprime sui social/WhatsApp."""
+    return f"""  <title>{escape(titolo)}</title>
+  <meta name="description" content="{escape(descrizione)}">
+  <meta name="robots" content="{'index, follow' if indicizza else 'noindex'}">
+  <link rel="canonical" href="{url(percorso)}">
+  <meta name="theme-color" content="#24272c">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:site_name" content="{NOME}">
+  <meta property="og:title" content="{escape(titolo)}">
+  <meta property="og:description" content="{escape(descrizione)}">
+  <meta property="og:url" content="{url(percorso)}">
+  <meta property="og:image" content="{url(immagine)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+{json_ld(*dati) if dati else ""}"""
+
+
+def testa(titolo, descrizione, immagine, percorso, dati=(), indicizza=True, base=""):
     return f"""<!doctype html>
 <html lang="it">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{escape(titolo)}</title>
-  <meta name="description" content="{escape(descrizione)}">
-  <meta name="theme-color" content="#24272c">
-  <meta property="og:title" content="{escape(titolo)}">
-  <meta property="og:description" content="{escape(descrizione)}">
-  <meta property="og:image" content="{immagine}">
-  <link rel="icon" type="image/png" href="img/favicon.png">
+{base}{meta_seo(titolo, descrizione, immagine, percorso, dati, indicizza)}
   <link rel="preload" as="font" type="font/woff2" href="fonts/archivo.woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body class="sottopagina">
 
@@ -227,7 +271,7 @@ def testa(titolo, descrizione, immagine):
 
 <header class="testata" id="testata">
   <div class="testata__in">
-    <a href="index.html" class="testata__logo"><img src="img/logo-small.png" alt="IB Impianti di Angelo Ibara, torna alla home" width="466" height="166"></a>
+    <a href="index.html" class="testata__logo"><img src="img/logo-small.webp" alt="IB Impianti di Angelo Ibara, torna alla home" width="466" height="166"></a>
     <nav class="menu" id="menu" aria-label="Menu principale">
       <a href="index.html#servizi">Servizi</a>
       <a href="index.html#esplora">Esplora</a>
@@ -245,13 +289,67 @@ def testa(titolo, descrizione, immagine):
 """
 
 
+def azienda():
+    """Scheda dell'azienda per Google (schema.org LocalBusiness)."""
+    indirizzo = {"@type": "PostalAddress", "streetAddress": INDIRIZZO, "addressCountry": "IT"}
+    if CITTA:
+        indirizzo["addressLocality"] = CITTA
+    dati = {
+        "@context": "https://schema.org",
+        "@type": ["Electrician", "Plumber", "HVACBusiness"],
+        "@id": url("#azienda"),
+        "name": NOME,
+        "url": url(),
+        "logo": url("img/logo.png"),
+        "image": url("img/foto/casa-sera.webp"),
+        "description": "Installazione e manutenzione di impianti elettrici, idraulici, riscaldamento, "
+                       "climatizzazione, fotovoltaico, solare termico, allarmi, videosorveglianza e cancelli automatici.",
+        "telephone": "+39 347 744 6410",
+        "email": EMAIL,
+        "address": indirizzo,
+        "vatID": "IT06087770878",
+        "founder": {"@type": "Person", "name": "Angelo Ibara"},
+        "paymentAccepted": "Carte di credito e debito, Bancomat, PayPal, pagamento rateale",
+        "currenciesAccepted": "EUR",
+        "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Servizi",
+            "itemListElement": [
+                {"@type": "Offer", "itemOffered": {"@type": "Service", "name": s["nome"], "url": url(s["file"])}}
+                for s in SERVIZI
+            ],
+        },
+        "makesOffer": [
+            {"@type": "Offer", "name": "Caldaia con installazione inclusa", "url": url("idraulica-riscaldamento.html"),
+             "priceSpecification": {"@type": "PriceSpecification", "price": "1300", "priceCurrency": "EUR",
+                                    "valueAddedTaxIncluded": False}},
+            {"@type": "Offer", "name": "Climatizzatore con installazione inclusa", "url": url("climatizzazione.html"),
+             "priceSpecification": {"@type": "PriceSpecification", "minPrice": "400", "priceCurrency": "EUR",
+                                    "valueAddedTaxIncluded": True}},
+        ],
+    }
+    if CITTA:
+        dati["areaServed"] = CITTA
+    return dati
+
+
+def briciole_dati(*voci):
+    return {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": n, "item": url(p)} for i, (n, p) in enumerate(voci)
+        ],
+    }
+
+
 def piede():
     voci = "\n".join(f'        <li><a href="{s["file"]}">{escape(s["nome"])}</a></li>' for s in SERVIZI)
     return f"""
 <footer class="piede">
   <div class="piede__in">
     <div class="piede__marchio">
-      <img src="img/logo-small.png" alt="IB Impianti di Angelo Ibara" width="233" height="83" loading="lazy">
+      <img src="img/logo-small.webp" alt="IB Impianti di Angelo Ibara" width="233" height="83" loading="lazy">
       <p>Installazione e manutenzione di impianti per casa, negozi e uffici.</p>
     </div>
     <div>
@@ -291,7 +389,7 @@ def piede():
   {WA_ICON}
 </a>
 
-<script src="js/main.js?v=4"></script>
+<script src="js/main.js?v=5"></script>
 </body>
 </html>
 """
@@ -318,10 +416,9 @@ def blocco_offerta(chiave):
 
 
 def pagina_servizio(s):
-    titolo = f"{s['nome']}{a_citta()} – IB Impianti di Angelo Ibara"
+    titolo = f"{s['nome']}{a_citta()} | {NOME}"
     descr = f"{s['sottotitolo']} IB Impianti di Angelo Ibara{a_citta()}. Preventivo gratuito: {TEL}."
     wa_testo = f"Ciao Angelo, vorrei un preventivo per: {s['nome'].lower()}."
-    from urllib.parse import quote
     wa = f"https://wa.me/{WA}?text={quote(wa_testo)}"
     modulo = f"index.html?servizio={s['servizio'].replace(' ', '+')}#contatti"
 
@@ -335,16 +432,37 @@ def pagina_servizio(s):
       </details>""" for q, r in s["faq"] + [FAQ_COMUNE]
     )
     altri = "\n".join(
-        f'      <li><a href="{o["file"]}" data-imp="{o["id"]}"><img src="img/foto/{o["foto"]}.webp" alt="" loading="lazy"><span>{escape(o["nome"])}</span></a></li>'
+        f'      <li><a href="{o["file"]}" data-imp="{o["id"]}"><img src="img/foto/{o["foto"]}-800.webp" alt="" loading="lazy" width="800" height="600"><span>{escape(o["nome"])}</span></a></li>'
         for o in SERVIZI if o is not s
     )
     offerta = blocco_offerta(s["offerta"]) if s.get("offerta") else ""
 
-    return testa(titolo, descr, f"img/foto/{s['foto']}.webp") + f"""
+    dati = [
+        {
+            "@context": "https://schema.org",
+            "@type": "Service",
+            "name": s["nome"],
+            "serviceType": s["nome"],
+            "description": s["intro"],
+            "url": url(s["file"]),
+            "provider": {"@id": url("#azienda"), "@type": "LocalBusiness", "name": NOME, "telephone": "+39 347 744 6410"},
+            **({"areaServed": CITTA} if CITTA else {}),
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}}
+                for q, r in s["faq"] + [FAQ_COMUNE]
+            ],
+        },
+        briciole_dati(("Home", ""), (s["nome"], s["file"])),
+    ]
+    return testa(titolo, descr, f"img/foto/{s['foto']}.webp", s["file"], dati) + f"""
 <main id="contenuto">
 
 <section class="pagina-hero" id="top" data-colore="{s['colore']}">
-  <img class="pagina-hero__foto" src="img/foto/{s['foto']}.webp" alt="" width="1800" height="1200">
+  <img class="pagina-hero__foto" src="img/foto/{s['foto']}.webp" srcset="img/foto/{s['foto']}-800.webp 800w, img/foto/{s['foto']}.webp 1800w" sizes="100vw" alt="{escape(s['alt'])}" width="1800" height="1200" fetchpriority="high">
   <div class="pagina-hero__testo">
     <nav class="briciole" aria-label="Sei qui"><a href="index.html">Home</a> / <a href="index.html#servizi">Servizi</a> / <span aria-current="page">{escape(s['nome'])}</span></nav>
     <h1 class="titolo-xl">{escape(s['nome'])}{escape(a_citta())}</h1>
@@ -400,9 +518,10 @@ def pagina_servizio(s):
 
 
 def pagina_privacy():
-    return testa("Privacy – IB Impianti di Angelo Ibara",
-                 "Informativa sul trattamento dei dati personali del sito di IB Impianti di Angelo Ibara.",
-                 "img/logo.png") + f"""
+    return testa(f"Privacy | {NOME}",
+                 f"Informativa sul trattamento dei dati personali del sito di {NOME}.",
+                 "img/logo.png", "privacy.html",
+                 [briciole_dati(("Home", ""), ("Privacy", "privacy.html"))]) + f"""
 <main id="contenuto" class="legale">
   <div class="legale__in" id="top">
     <nav class="briciole briciole--scuro" aria-label="Sei qui"><a href="index.html">Home</a> / <span aria-current="page">Privacy</span></nav>
@@ -445,7 +564,58 @@ def pagina_privacy():
 """ + piede()
 
 
+def blocco_seo_home():
+    titolo = f"Elettricista, idraulico e clima{a_citta()} | IB Impianti"
+    descr = (f"Impianti elettrici, idraulici, clima, fotovoltaico, allarmi e cancelli automatici{a_citta()}: "
+             f"installazione e manutenzione. Preventivo gratuito: {TEL}.")
+    sito = {"@context": "https://schema.org", "@type": "WebSite", "name": NOME, "url": url(), "inLanguage": "it-IT"}
+    return meta_seo(titolo, descr, "img/foto/casa-sera.webp", "", [azienda(), sito])
+
+
+def aggiorna_home():
+    p = RADICE / "index.html"
+    html = p.read_text(encoding="utf-8")
+    a, b = html.index("<!--SEO-->") + len("<!--SEO-->"), html.index("<!--/SEO-->")
+    html = html[:a] + "\n" + blocco_seo_home() + "\n  " + html[b:]
+    p.write_text(html, encoding="utf-8")
+    print("aggiornata index.html (blocco SEO)")
+
+
+def pagina_404():
+    return testa(f"Pagina non trovata | {NOME}", "La pagina che cerchi non esiste.", "img/logo.png", "404.html",
+                 indicizza=False, base=f'  <base href="{SITO}/">\n') + f"""
+<main id="contenuto" class="legale">
+  <div class="legale__in" id="top">
+    <h1 class="titolo-xl">Pagina non trovata</h1>
+    <p class="legale__agg">L'indirizzo che hai aperto non esiste o è stato spostato.</p>
+    <p>Torna alla <a href="index.html">pagina iniziale</a>, scegli un servizio qui sotto oppure chiama il <a href="{TEL_LINK}">{TEL}</a>.</p>
+    <ul>
+""" + "\n".join(f'      <li><a href="{s["file"]}">{escape(s["nome"])}</a></li>' for s in SERVIZI) + """
+    </ul>
+  </div>
+</main>
+""" + piede()
+
+
+def sitemap():
+    oggi = datetime.date.today().isoformat()
+    pagine = [("", "1.0")] + [(s["file"], "0.8") for s in SERVIZI] + [("privacy.html", "0.2")]
+    righe = "\n".join(
+        f"  <url><loc>{url(p)}</loc><lastmod>{oggi}</lastmod><priority>{pr}</priority></url>" for p, pr in pagine
+    )
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{righe}
+</urlset>
+"""
+
+
 def main():
+    aggiorna_home()
+    (RADICE / "404.html").write_text(pagina_404(), encoding="utf-8")
+    (RADICE / "sitemap.xml").write_text(sitemap(), encoding="utf-8")
+    (RADICE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /tools/\n\nSitemap: {url('sitemap.xml')}\n", encoding="utf-8")
+    print("creati 404.html, sitemap.xml, robots.txt")
     for s in SERVIZI:
         (RADICE / s["file"]).write_text(pagina_servizio(s), encoding="utf-8")
         print("creata", s["file"])

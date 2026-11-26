@@ -76,6 +76,8 @@ if (fotoBox) {
   SERVIZI.forEach((s, i) => {
     const img = document.createElement("img");
     img.src = `img/foto/${s.foto}.webp`;
+    img.srcset = `img/foto/${s.foto}-800.webp 800w, img/foto/${s.foto}.webp 1800w`;
+    img.sizes = "100vw";
     img.alt = s.titolo;
     img.loading = i === 0 ? "eager" : "lazy";
     fotoBox.appendChild(img);
@@ -179,7 +181,7 @@ const movimentoRidotto = window.matchMedia("(prefers-reduced-motion: reduce)").m
 
   // Elementi che compaiono scorrendo (con ritardo a cascata tra fratelli)
   const GRUPPI = [
-    [".titolo-xl:not(.hero h1)", "testo", false],
+    [".titolo-xl", "testo", false],
     [".arco", "arco", true],
     [".vetro__pannello", "zoom", false],
     [".servizio__intro", "sinistra", false],
