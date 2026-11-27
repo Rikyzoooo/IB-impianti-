@@ -4,6 +4,16 @@ const TELEFONO_WA = "393477446410";
 const EMAIL = "ib.impianti23@gmail.com";
 const $ = (id) => document.getElementById(id);
 
+// Ricaricando la pagina si riparte sempre dall'inizio: il browser non torna al punto
+// in cui eri e ignora l'ultimo link interno toccato (es. "#esplora" nell'indirizzo).
+// I link da un'altra pagina verso una sezione (es. "Compila il modulo") funzionano come prima.
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+const navigazione = performance.getEntriesByType("navigation")[0];
+if (navigazione && navigazione.type === "reload") {
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  window.scrollTo(0, 0);
+}
+
 $("anno").textContent = new Date().getFullYear();
 
 // Header: diventa pieno quando si scorre; pulsante "torna su"

@@ -389,7 +389,7 @@ def piede():
   {WA_ICON}
 </a>
 
-<script src="js/main.js?v=8"></script>
+<script src="js/main.js?v=9"></script>
 </body>
 </html>
 """
