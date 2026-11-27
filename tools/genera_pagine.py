@@ -263,7 +263,7 @@ def testa(titolo, descrizione, immagine, percorso, dati=(), indicizza=True, base
   <meta name="viewport" content="width=device-width, initial-scale=1">
 {base}{meta_seo(titolo, descrizione, immagine, percorso, dati, indicizza)}
   <link rel="preload" as="font" type="font/woff2" href="fonts/archivo.woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body class="sottopagina">
 
@@ -389,7 +389,7 @@ def piede():
   {WA_ICON}
 </a>
 
-<script src="js/main.js?v=6"></script>
+<script src="js/main.js?v=7"></script>
 </body>
 </html>
 """

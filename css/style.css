@@ -83,12 +83,12 @@ h1, h2, h3, h4, p { margin: 0; }
 .hero__foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
 .hero::after {
   content: ""; position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(20,22,26,.55) 0%, rgba(20,22,26,.15) 40%, rgba(20,22,26,.35) 75%, var(--carta) 100%);
+  background: linear-gradient(180deg, rgba(20,22,26,.6) 0%, rgba(20,22,26,.3) 40%, rgba(20,22,26,.4) 75%, var(--carta) 100%);
 }
 .hero__testo { position: relative; z-index: 1; padding: 120px var(--gutter) 140px; display: grid; justify-items: center; gap: 26px; }
-.hero__titolo { color: #fff; font-size: clamp(3.2rem, 11vw, 9.5rem); text-shadow: 0 4px 40px rgba(0,0,0,.3); animation: entra 1.2s cubic-bezier(.2,.7,.2,1) both; }
-.hero__sub { font-weight: 500; line-height: 1.55; font-size: clamp(1rem, 1.6vw, 1.2rem); max-width: 40em; text-shadow: 0 2px 12px rgba(0,0,0,.5); animation: entra 1.2s .25s cubic-bezier(.2,.7,.2,1) both; }
-.hero .btn { animation: entra 1.2s .45s cubic-bezier(.2,.7,.2,1) both; background: rgba(20,22,26,.18); }
+.hero__titolo { color: #fff; font-size: clamp(3.2rem, 11vw, 9.5rem); animation: entra 1.2s cubic-bezier(.2,.7,.2,1) backwards; }
+.hero__sub { font-weight: 500; line-height: 1.55; font-size: clamp(1rem, 1.6vw, 1.2rem); max-width: 40em; text-shadow: 0 1px 3px rgba(0,0,0,.45); animation: entra 1.2s .25s cubic-bezier(.2,.7,.2,1) backwards; }
+.hero .btn { animation: entra 1.2s .45s cubic-bezier(.2,.7,.2,1) backwards; background: rgba(20,22,26,.18); }
 @keyframes entra { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
 
 /* ===== Archi ===== */
@@ -301,7 +301,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .pagina-hero__foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .pagina-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,22,26,.6) 0%, rgba(20,22,26,.2) 35%, rgba(20,22,26,.75) 100%); }
 .pagina-hero__testo { position: relative; z-index: 1; width: 100%; max-width: 1280px; margin: 0 auto; padding: 140px var(--gutter) 64px; }
-.pagina-hero h1 { color: #fff; font-size: clamp(2.6rem, 8vw, 6.5rem); max-width: 14ch; animation: entra 1s cubic-bezier(.2,.7,.2,1) both; }
+.pagina-hero h1 { color: #fff; font-size: clamp(2.6rem, 8vw, 6.5rem); max-width: 14ch; animation: entra 1s cubic-bezier(.2,.7,.2,1) backwards; }
 .pagina-hero__testo > p { margin-top: 18px; font-size: clamp(1rem, 1.6vw, 1.2rem); max-width: 36em; }
 .pagina-hero__azioni { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 .pagina-hero::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: var(--c); z-index: 2; }
@@ -398,7 +398,7 @@ h1, h2, h3, h4, p { margin: 0; }
   background: linear-gradient(90deg, var(--rame), var(--arancio)); transform-origin: 0 50%; scale: 0 1; will-change: scale; }
 
 /* Header che si nasconde scendendo e torna risalendo */
-.testata { transition: background .3s, transform .4s cubic-bezier(.2,.7,.2,1); }
+.testata { transition: transform .4s cubic-bezier(.2,.7,.2,1); will-change: transform; }
 .testata.nascosta { transform: translateY(-100%); }
 
 /* Indicatore "Scorri" nell'apertura */
@@ -406,23 +406,23 @@ h1, h2, h3, h4, p { margin: 0; }
   display: grid; justify-items: center; gap: 10px; color: var(--grafite); text-decoration: none;
   font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
 .scorri i { position: relative; display: block; width: 2px; height: 48px; background: rgba(36,39,44,.2); overflow: hidden; }
-.scorri i::after { content: ""; position: absolute; left: 0; top: -40%; width: 100%; height: 40%; background: var(--rame); animation: scorri 1.8s cubic-bezier(.6,0,.3,1) infinite; }
-@keyframes scorri { to { top: 100%; } }
+.scorri i::after { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 40%; background: var(--rame); transform: translateY(-100%); animation: scorri 1.8s cubic-bezier(.6,0,.3,1) infinite; }
+@keyframes scorri { to { transform: translateY(250%); } }
 
 /* Parallax: le foto sono un po' più grandi del riquadro e si spostano con lo scorrimento */
 /* "scale" (avvicinamento iniziale) e "translate" (parallax) sono proprietà separate:
    non si disturbano e la scheda grafica le anima senza ricalcolare la pagina. */
-.anim [data-parallax] { scale: 1.2; will-change: translate; }
+.anim [data-parallax] { scale: 1.2; will-change: transform; backface-visibility: hidden; }
 .anim .hero__foto, .anim .pagina-hero__foto { scale: 1.12; }
-.anim .hero__foto { animation: avvicina 1.6s cubic-bezier(.2,.7,.2,1) both; }
+.anim .hero__foto { animation: avvicina 1.6s cubic-bezier(.2,.7,.2,1) backwards; }
 @keyframes avvicina { from { scale: 1.3; } }
-.anim .hero__testo { will-change: translate, opacity; }
+.anim .hero__testo { will-change: transform, opacity; }
 
 /* Browser moderni: parallax legato direttamente allo scorrimento, gestito dalla
    scheda grafica (fluido anche sui telefoni). Gli altri usano lo script. */
 @supports (animation-timeline: scroll()) {
   .anim .hero__foto {
-    animation: avvicina 1.6s cubic-bezier(.2,.7,.2,1) both, px-apertura linear both;
+    animation: avvicina 1.6s cubic-bezier(.2,.7,.2,1) backwards, px-apertura linear both;
     animation-timeline: auto, scroll(root);
     animation-range: normal, 0 100vh;
   }
