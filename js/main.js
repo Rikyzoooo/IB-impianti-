@@ -34,98 +34,6 @@ menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", chiudiMenu
 
 const modulo = $("modulo");
 
-// ===== Esploratore dei servizi (solo home) =====
-const SERVIZI = [
-  { id: "elettrico", tab: "Elettrico", foto: "elettrico", pagina: "impianti-elettrici.html", x: 62, y: 42,
-    titolo: "Impianti elettrici", cat: "Casa, negozi e uffici",
-    testo: "Impianti nuovi e rifacimenti, quadri elettrici, punti luce e prese, adeguamento alle norme e manutenzione.",
-    servizio: "Impianto elettrico" },
-  { id: "idraulico", tab: "Idraulico", foto: "idraulico", pagina: "idraulica-riscaldamento.html", x: 45, y: 40,
-    titolo: "Idraulica e riscaldamento", cat: "Acqua, gas e calore",
-    testo: "Tubazioni per acqua e scarichi, caldaie, radiatori e riscaldamento a pavimento. Installazione e manutenzione.",
-    servizio: "Impianto idraulico e riscaldamento" },
-  { id: "clima", tab: "Clima", foto: "clima", pagina: "climatizzazione.html", x: 58, y: 46,
-    titolo: "Climatizzazione", cat: "Fresco d'estate, caldo d'inverno",
-    testo: "Climatizzatori e pompe di calore con installazione certificata F-GAS, manutenzione e assistenza dopo la vendita.",
-    servizio: "Climatizzazione" },
-  { id: "fotovoltaico", tab: "Fotovoltaico", foto: "fotovoltaico", pagina: "fotovoltaico.html", x: 40, y: 38,
-    titolo: "Impianti fotovoltaici", cat: "Energia dal tetto",
-    testo: "Pannelli solari per produrre la corrente che usi in casa e ridurre la bolletta.",
-    servizio: "Fotovoltaico" },
-  { id: "solare", tab: "Solare termico", foto: "solare", pagina: "solare-termico.html", x: 45, y: 72,
-    titolo: "Solare termico", cat: "Acqua calda dal sole",
-    testo: "Collettori solari che scaldano l'acqua sanitaria e fanno lavorare meno la caldaia.",
-    servizio: "Solare termico" },
-  { id: "sicurezza", tab: "Sicurezza", foto: "sicurezza", pagina: "allarme-videosorveglianza.html", x: 40, y: 50,
-    titolo: "Allarme e videosorveglianza", cat: "Sicurezza",
-    testo: "Sistemi antintrusione e telecamere per casa, negozio o ufficio, controllabili anche dallo smartphone.",
-    servizio: "Allarme e videosorveglianza" },
-  { id: "cancelli", tab: "Cancelli", foto: "cancelli", pagina: "cancelli-automatici.html", x: 30, y: 62,
-    titolo: "Cancelli automatici", cat: "Accessi",
-    testo: "Motorizzazione di cancelli scorrevoli e a battente, con telecomandi e sicurezze a norma.",
-    servizio: "Cancello automatico" },
-];
-
-const fotoBox = $("esplora-foto");
-if (fotoBox) {
-  const punto = $("esplora-punto");
-  const lista = $("esplora-lista");
-  const tabBox = $("esplora-tab");
-  let corrente = 0;
-
-  SERVIZI.forEach((s, i) => {
-    const img = document.createElement("img");
-    img.src = `img/foto/${s.foto}.webp`;
-    img.srcset = `img/foto/${s.foto}-800.webp 800w, img/foto/${s.foto}.webp 1800w`;
-    img.sizes = "100vw";
-    img.alt = s.titolo;
-    img.loading = i === 0 ? "eager" : "lazy";
-    fotoBox.appendChild(img);
-
-    const li = document.createElement("li");
-    const b1 = document.createElement("button");
-    b1.textContent = s.titolo;
-    b1.addEventListener("click", () => mostra(i));
-    li.appendChild(b1);
-    lista.appendChild(li);
-
-    const b2 = document.createElement("button");
-    b2.textContent = s.tab;
-    b2.setAttribute("role", "tab");
-    b2.addEventListener("click", () => mostra(i));
-    tabBox.appendChild(b2);
-  });
-
-  function mostra(i) {
-    corrente = (i + SERVIZI.length) % SERVIZI.length;
-    const s = SERVIZI[corrente];
-    fotoBox.querySelectorAll("img").forEach((img, k) => img.classList.toggle("attiva", k === corrente));
-    lista.querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-current", k === corrente));
-    tabBox.querySelectorAll("button").forEach((b, k) => {
-      b.setAttribute("aria-selected", k === corrente);
-      // scorre solo la barra delle schede, non la pagina
-      if (k === corrente) tabBox.scrollLeft = b.offsetLeft - (tabBox.clientWidth - b.offsetWidth) / 2;
-    });
-    punto.style.left = s.x + "%";
-    punto.style.top = s.y + "%";
-    $("esplora-titolo").textContent = s.titolo;
-    $("esplora-cat").textContent = s.cat;
-    $("esplora-testo").textContent = s.testo;
-    $("esplora-link").href = s.pagina;
-    $("esplora-link").textContent = "Scopri di più su " + s.titolo.toLowerCase();
-    $("esplora-cta").dataset.servizio = s.servizio;
-  }
-  $("esplora-prec").addEventListener("click", () => mostra(corrente - 1));
-  $("esplora-succ").addEventListener("click", () => mostra(corrente + 1));
-  $("esplora-cta").addEventListener("click", (e) => { modulo.servizio.value = e.currentTarget.dataset.servizio; });
-  mostra(0);
-
-  // Gli archi aprono l'esploratore sul servizio giusto
-  document.querySelectorAll("[data-vai]").forEach((a) =>
-    a.addEventListener("click", () => mostra(SERVIZI.findIndex((s) => s.id === a.dataset.vai)))
-  );
-}
-
 // ===== Modulo di contatto (solo home) =====
 if (modulo) {
   // Arrivando da una pagina servizio (index.html?servizio=...) il servizio è già scelto
@@ -134,7 +42,7 @@ if (modulo) {
     modulo.servizio.value = daPagina;
   }
 
-  document.querySelectorAll(".offerta [data-servizio]").forEach((btn) =>
+  document.querySelectorAll("[data-servizio]").forEach((btn) =>
     btn.addEventListener("click", () => { modulo.servizio.value = btn.dataset.servizio; })
   );
 
@@ -196,6 +104,7 @@ const movimentoRidotto = window.matchMedia("(prefers-reduced-motion: reduce)").m
     [".banda-cta__numero, .banda-cta__azioni", "su", true],
     [".pagina-hero__testo > p, .pagina-hero__azioni", "su", true],
     [".piede__in > *", "su", true],
+    [".pila__testa p", "su", false],
     [".archi > .titolo-xl", "testo", false],
   ];
   const daOsservare = new Set();
@@ -265,6 +174,10 @@ const movimentoRidotto = window.matchMedia("(prefers-reduced-motion: reduce)").m
   const fotoSezioni = fotoParallax.filter((img) => !fotoApertura.includes(img));
   const heroTesto = document.querySelector(".hero__testo");
 
+  const carte = [...document.querySelectorAll(".carta")];
+  const interni = carte.map((c) => c.querySelector(".carta__in"));
+  const ombre = carte.map((c) => c.querySelector(".carta__ombra"));
+
   let altezzaFinestra = window.innerHeight;
   let altezzaPagina = document.documentElement.scrollHeight;
   let ultimoY = window.scrollY;
@@ -296,6 +209,19 @@ const movimentoRidotto = window.matchMedia("(prefers-reduced-motion: reduce)").m
       });
     }
 
+    // Schede dei servizi: quella coperta dalla successiva si rimpicciolisce e si scurisce
+    if (carte.length && !movimentoRidotto) {
+      const r = carte.map((c) => c.getBoundingClientRect());
+      if (r[0].top < h && r[r.length - 1].bottom > 0) {
+        carte.forEach((c, i) => {
+          const succ = r[i + 1];
+          const p = succ ? Math.min(1, Math.max(0, 1 - (succ.top - r[i].top) / r[i].height)) : 0;
+          interni[i].style.scale = (1 - p * 0.07).toFixed(4);
+          ombre[i].style.opacity = (p * 0.6).toFixed(3);
+        });
+      }
+    }
+
     // Header: si nasconde scendendo, ricompare risalendo
     const menuAperto = menu.classList.contains("aperto");
     if (!menuAperto && y > 400 && y > ultimoY + 4) testata.classList.add("nascosta");
@@ -312,15 +238,4 @@ const movimentoRidotto = window.matchMedia("(prefers-reduced-motion: reduce)").m
   });
   window.addEventListener("load", () => { altezzaPagina = document.documentElement.scrollHeight; });
   aggiorna();
-
-  // Esploratore: la scheda sfuma quando cambia servizio
-  const scheda = document.querySelector(".esplora__scheda");
-  if (scheda) {
-    document.querySelectorAll("#esplora-prec, #esplora-succ, #esplora-lista button, #esplora-tab button, [data-vai]").forEach((b) =>
-      b.addEventListener("click", () => {
-        scheda.classList.add("cambia");
-        setTimeout(() => scheda.classList.remove("cambia"), 180);
-      }, true)
-    );
-  }
 }

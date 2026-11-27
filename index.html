@@ -144,10 +144,11 @@
   "inLanguage": "it-IT"
 }
   </script>
-  <!--/SEO-->
+ 
+<!--/SEO-->
   <link rel="preload" as="font" type="font/woff2" href="fonts/archivo.woff2" crossorigin>
   <link rel="preload" as="image" href="img/foto/casa-sera.webp" imagesrcset="img/foto/casa-sera-800.webp 800w, img/foto/casa-sera-1400.webp 1400w, img/foto/casa-sera.webp 2400w" imagesizes="100vw">
-  <link rel="stylesheet" href="css/style.css?v=7">
+  <link rel="stylesheet" href="css/style.css?v=8">
 </head>
 <body>
 
@@ -189,15 +190,15 @@
 <section class="archi" id="servizi">
   <h2 class="titolo-xl">Un solo impiantista.<br>Tutta la casa.</h2>
   <div class="archi__fila">
-    <a class="arco" href="#esplora" data-vai="elettrico">
+    <a class="arco" href="#servizio-elettrico">
       <img src="img/foto/elettrico-800.webp" sizes="(max-width: 680px) 33vw, 280px" srcset="img/foto/elettrico-800.webp 800w" alt="Elettricista al lavoro su un contatore" loading="lazy" width="1800" height="1202">
       <span>Elettricità<br>ed energia</span>
     </a>
-    <a class="arco" href="#esplora" data-vai="idraulico">
+    <a class="arco" href="#servizio-idraulico">
       <img src="img/foto/bagno-800.webp" sizes="(max-width: 680px) 33vw, 280px" srcset="img/foto/bagno-800.webp 800w" alt="Bagno moderno con doccia in vetro" loading="lazy" width="1200" height="800">
       <span>Acqua, caldo<br>e freddo</span>
     </a>
-    <a class="arco" href="#esplora" data-vai="sicurezza">
+    <a class="arco" href="#servizio-sicurezza">
       <img src="img/foto/sicurezza-800.webp" sizes="(max-width: 680px) 33vw, 280px" srcset="img/foto/sicurezza-800.webp 800w" alt="Telecamere di videosorveglianza" loading="lazy" width="1800" height="1210">
       <span>Sicurezza<br>e accessi</span>
     </a>
@@ -213,29 +214,127 @@
 </section>
 
 <!-- ============ ESPLORATORE ============ -->
-<section class="esplora" id="esplora" aria-label="Esplora i servizi">
-  <div class="esplora__foto" id="esplora-foto"></div>
-  <span class="esplora__punto" id="esplora-punto" aria-hidden="true"></span>
-
-  <ol class="esplora__lista" id="esplora-lista"></ol>
-
-  <article class="esplora__scheda" aria-live="polite">
-    <p class="esplora__cat" id="esplora-cat"></p>
-    <h3 id="esplora-titolo"></h3>
-    <p id="esplora-testo"></p>
-    <a class="esplora__link" id="esplora-link" href="#">Scopri di più</a>
-    <div class="esplora__azioni">
-      <a class="btn btn--scuro-bordo" href="#contatti" id="esplora-cta">Chiedi un preventivo</a>
-      <button class="freccia" id="esplora-prec" aria-label="Servizio precedente">
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-      </button>
-      <button class="freccia" id="esplora-succ" aria-label="Servizio successivo">
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-      </button>
-    </div>
-  </article>
-
-  <div class="esplora__schede-tab" role="tablist" aria-label="Scegli il servizio" id="esplora-tab"></div>
+<section class="pila" id="esplora" aria-labelledby="pila-titolo">
+  <div class="pila__testa">
+    <h2 class="titolo-xl" id="pila-titolo">Cosa facciamo</h2>
+    <p>Sette servizi, un solo referente. Scorri per vederli tutti.</p>
+  </div>
+  <ol class="pila__lista">
+<!--PILA-->
+    <li class="carta" id="servizio-elettrico" data-imp="elettrico" style="--i:0">
+      <article class="carta__in">
+        <img class="carta__foto" src="img/foto/elettrico-800.webp" srcset="img/foto/elettrico-800.webp 800w, img/foto/elettrico.webp 1800w" sizes="(max-width: 680px) 100vw, 60vw" alt="Elettricista che lavora su un contatore" loading="lazy" width="800" height="600">
+        <div class="carta__testo">
+          <p class="carta__num">1 di 7</p>
+          <h3>Impianti elettrici</h3>
+          <p class="carta__descr">Impianti nuovi, rifacimenti, quadri e manutenzione per case, negozi e uffici.</p>
+          <ul class="carta__voci"><li>Impianti nuovi</li><li>Rifacimento e adeguamento</li><li>Quadri elettrici e protezioni</li></ul>
+          <div class="carta__azioni">
+            <a class="btn btn--chiaro" href="impianti-elettrici.html">Scopri di più</a>
+            <a class="carta__link" href="#contatti" data-servizio="Impianto elettrico">Chiedi un preventivo</a>
+          </div>
+        </div>
+        <span class="carta__ombra" aria-hidden="true"></span>
+      </article>
+    </li>
+    <li class="carta" id="servizio-idraulico" data-imp="idraulico" style="--i:1">
+      <article class="carta__in">
+        <img class="carta__foto" src="img/foto/idraulico-800.webp" srcset="img/foto/idraulico-800.webp 800w, img/foto/idraulico.webp 1800w" sizes="(max-width: 680px) 100vw, 60vw" alt="Tubazioni e contatore su un muro di mattoni" loading="lazy" width="800" height="600">
+        <div class="carta__testo">
+          <p class="carta__num">2 di 7</p>
+          <h3>Idraulica e riscaldamento</h3>
+          <p class="carta__descr">Impianti idrici, scarichi, caldaie, radiatori e riscaldamento a pavimento.</p>
+          <ul class="carta__voci"><li>Impianti idrico-sanitari</li><li>Scarichi</li><li>Caldaie</li></ul>
+          <div class="carta__azioni">
+            <a class="btn btn--chiaro" href="idraulica-riscaldamento.html">Scopri di più</a>
+            <a class="carta__link" href="#contatti" data-servizio="Impianto idraulico e riscaldamento">Chiedi un preventivo</a>
+          </div>
+        </div>
+        <span class="carta__ombra" aria-hidden="true"></span>
+      </article>
+    </li>
+    <li class="carta" id="servizio-clima" data-imp="clima" style="--i:2">
+      <article class="carta__in">
+        <img class="carta__foto" src="img/foto/clima-800.webp" srcset="img/foto/clima-800.webp 800w, img/foto/clima.webp 1800w" sizes="(max-width: 680px) 100vw, 60vw" alt="Termostato a parete per il controllo della temperatura" loading="lazy" width="800" height="600">
+        <div class="carta__testo">
+          <p class="carta__num">3 di 7</p>
+          <h3>Climatizzazione</h3>
+          <p class="carta__descr">Climatizzatori e pompe di calore con installazione certificata F-GAS.</p>
+          <ul class="carta__voci"><li>Climatizzatori mono e multisplit</li><li>Pompe di calore</li><li>Installazione certificata F-GAS</li></ul>
+          <div class="carta__azioni">
+            <a class="btn btn--chiaro" href="climatizzazione.html">Scopri di più</a>
+            <a class="carta__link" href="#contatti" data-servizio="Climatizzazione">Chiedi un preventivo</a>
+          </div>
+        </div>
+        <span class="carta__ombra" aria-hidden="true"></span>
+      </article>
+    </li>
+    <li class="carta" id="servizio-fotovoltaico" data-imp="fotovoltaico" style="--i:3">
+      <article class="carta__in">
+        <img class="carta__foto" src="img/foto/fotovoltaico-800.webp" srcset="img/foto/fotovoltaico-800.webp 800w, img/foto/fotovoltaico.webp 1800w" sizes="(max-width: 680px) 100vw, 60vw" alt="Installatore che monta pannelli fotovoltaici sul tetto" loading="lazy" width="800" height="600">
+        <div class="carta__testo">
+          <p class="carta__num">4 di 7</p>
+          <h3>Impianti fotovoltaici</h3>
+          <p class="carta__descr">Pannelli solari per produrre la corrente che usi in casa o nella tua attività.</p>
+          <ul class="carta__voci"><li>Sopralluogo e dimensionamento</li><li>Pannelli e inverter</li><li>Batterie di accumulo</li></ul>
+          <div class="carta__azioni">
+            <a class="btn btn--chiaro" href="fotovoltaico.html">Scopri di più</a>
+            <a class="carta__link" href="#contatti" data-servizio="Fotovoltaico">Chiedi un preventivo</a>
+          </div>
+        </div>
+        <span class="carta__ombra" aria-hidden="true"></span>
+      </article>
+    </li>
+    <li class="carta" id="servizio-solare" data-imp="solare" style="--i:4">
+      <article class="carta__in">
+        <img class="carta__foto" src="img/foto/solare-800.webp" srcset="img/foto/solare-800.webp 800w, img/foto/solare.webp 1800w" sizes="(max-width: 680px) 100vw, 60vw" alt="Pannelli solari su un tetto al tramonto" loading="lazy" width="800" height="600">
+        <div class="carta__testo">
+          <p class="carta__num">5 di 7</p>
+          <h3>Solare termico</h3>
+          <p class="carta__descr">Collettori solari che scaldano l&#x27;acqua sanitaria con il sole.</p>
+          <ul class="carta__voci"><li>Collettori solari</li><li>Bollitori di accumulo</li><li>Collegamento con la caldaia</li></ul>
+          <div class="carta__azioni">
+            <a class="btn btn--chiaro" href="solare-termico.html">Scopri di più</a>
+            <a class="carta__link" href="#contatti" data-servizio="Solare termico">Chiedi un preventivo</a>
+          </div>
+        </div>
+        <span class="carta__ombra" aria-hidden="true"></span>
+      </article>
+    </li>
+    <li class="carta" id="servizio-sicurezza" data-imp="sicurezza" style="--i:5">
+      <article class="carta__in">
+        <img class="carta__foto" src="img/foto/sicurezza-800.webp" srcset="img/foto/sicurezza-800.webp 800w, img/foto/sicurezza.webp 1800w" sizes="(max-width: 680px) 100vw, 60vw" alt="Telecamere di videosorveglianza" loading="lazy" width="800" height="600">
+        <div class="carta__testo">
+          <p class="carta__num">6 di 7</p>
+          <h3>Allarme e videosorveglianza</h3>
+          <p class="carta__descr">Sistemi antintrusione e telecamere per casa, negozio e ufficio.</p>
+          <ul class="carta__voci"><li>Allarmi antintrusione</li><li>Sensori</li><li>Telecamere</li></ul>
+          <div class="carta__azioni">
+            <a class="btn btn--chiaro" href="allarme-videosorveglianza.html">Scopri di più</a>
+            <a class="carta__link" href="#contatti" data-servizio="Allarme e videosorveglianza">Chiedi un preventivo</a>
+          </div>
+        </div>
+        <span class="carta__ombra" aria-hidden="true"></span>
+      </article>
+    </li>
+    <li class="carta" id="servizio-cancelli" data-imp="cancelli" style="--i:6">
+      <article class="carta__in">
+        <img class="carta__foto" src="img/foto/cancelli-800.webp" srcset="img/foto/cancelli-800.webp 800w, img/foto/cancelli.webp 1800w" sizes="(max-width: 680px) 100vw, 60vw" alt="Ingresso di una villa moderna" loading="lazy" width="800" height="600">
+        <div class="carta__testo">
+          <p class="carta__num">7 di 7</p>
+          <h3>Cancelli automatici</h3>
+          <p class="carta__descr">Motorizzazione di cancelli scorrevoli e a battente.</p>
+          <ul class="carta__voci"><li>Cancelli scorrevoli</li><li>Cancelli a battente</li><li>Telecomandi</li></ul>
+          <div class="carta__azioni">
+            <a class="btn btn--chiaro" href="cancelli-automatici.html">Scopri di più</a>
+            <a class="carta__link" href="#contatti" data-servizio="Cancello automatico">Chiedi un preventivo</a>
+          </div>
+        </div>
+        <span class="carta__ombra" aria-hidden="true"></span>
+      </article>
+    </li>
+<!--/PILA-->
+  </ol>
 </section>
 
 <!-- ============ OFFERTE ============ -->
@@ -378,6 +477,6 @@
   <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>
 </a>
 
-<script src="js/main.js?v=7"></script>
+<script src="js/main.js?v=8"></script>
 </body>
 </html>

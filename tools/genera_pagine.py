@@ -263,7 +263,7 @@ def testa(titolo, descrizione, immagine, percorso, dati=(), indicizza=True, base
   <meta name="viewport" content="width=device-width, initial-scale=1">
 {base}{meta_seo(titolo, descrizione, immagine, percorso, dati, indicizza)}
   <link rel="preload" as="font" type="font/woff2" href="fonts/archivo.woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=7">
+  <link rel="stylesheet" href="css/style.css?v=8">
 </head>
 <body class="sottopagina">
 
@@ -389,7 +389,7 @@ def piede():
   {WA_ICON}
 </a>
 
-<script src="js/main.js?v=7"></script>
+<script src="js/main.js?v=8"></script>
 </body>
 </html>
 """
@@ -572,11 +572,41 @@ def blocco_seo_home():
     return meta_seo(titolo, descr, "img/foto/casa-sera.webp", "", [azienda(), sito])
 
 
+def schede_home():
+    """Le schede dei servizi che si impilano nella home."""
+    righe = []
+    for i, s in enumerate(SERVIZI):
+        voci = "".join(f"<li>{escape(t)}</li>" for t, _ in s["cosa"][:3])
+        righe.append(f"""    <li class="carta" id="servizio-{s['id']}" data-imp="{s['id']}" style="--i:{i}">
+      <article class="carta__in">
+        <img class="carta__foto" src="img/foto/{s['foto']}-800.webp" srcset="img/foto/{s['foto']}-800.webp 800w, img/foto/{s['foto']}.webp 1800w" sizes="(max-width: 680px) 100vw, 60vw" alt="{escape(s['alt'])}" loading="lazy" width="800" height="600">
+        <div class="carta__testo">
+          <p class="carta__num">{i + 1} di {len(SERVIZI)}</p>
+          <h3>{escape(s['nome'])}</h3>
+          <p class="carta__descr">{escape(s['sottotitolo'])}</p>
+          <ul class="carta__voci">{voci}</ul>
+          <div class="carta__azioni">
+            <a class="btn btn--chiaro" href="{s['file']}">Scopri di più</a>
+            <a class="carta__link" href="#contatti" data-servizio="{escape(s['servizio'])}">Chiedi un preventivo</a>
+          </div>
+        </div>
+        <span class="carta__ombra" aria-hidden="true"></span>
+      </article>
+    </li>""")
+    return "\n".join(righe)
+
+
+def sostituisci(html, nome, contenuto):
+    a = html.index(f"<!--{nome}-->") + len(f"<!--{nome}-->")
+    b = html.index(f"<!--/{nome}-->")
+    return html[:a] + "\n" + contenuto + "\n" + html[b:]
+
+
 def aggiorna_home():
     p = RADICE / "index.html"
     html = p.read_text(encoding="utf-8")
-    a, b = html.index("<!--SEO-->") + len("<!--SEO-->"), html.index("<!--/SEO-->")
-    html = html[:a] + "\n" + blocco_seo_home() + "\n  " + html[b:]
+    html = sostituisci(html, "SEO", blocco_seo_home() + "\n ")
+    html = sostituisci(html, "PILA", schede_home())
     p.write_text(html, encoding="utf-8")
     print("aggiornata index.html (blocco SEO)")
 
