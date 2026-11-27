@@ -63,7 +63,7 @@ h1, h2, h3, h4, p { margin: 0; }
   background: linear-gradient(rgba(20,22,26,.55), rgba(20,22,26,0));
   transition: background .3s;
 }
-.testata.solida { background: rgba(36,39,44,.94); backdrop-filter: blur(10px); }
+.testata.solida { background: rgba(36,39,44,.97); }
 .testata__in { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 72px; padding: 0 var(--gutter); }
 .testata__logo img { height: 46px; width: auto; }
 .menu { display: flex; gap: 30px; }
@@ -88,7 +88,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .hero__testo { position: relative; z-index: 1; padding: 120px var(--gutter) 140px; display: grid; justify-items: center; gap: 26px; }
 .hero__titolo { color: #fff; font-size: clamp(3.2rem, 11vw, 9.5rem); text-shadow: 0 4px 40px rgba(0,0,0,.3); animation: entra 1.2s cubic-bezier(.2,.7,.2,1) both; }
 .hero__sub { font-weight: 500; line-height: 1.55; font-size: clamp(1rem, 1.6vw, 1.2rem); max-width: 40em; text-shadow: 0 2px 12px rgba(0,0,0,.5); animation: entra 1.2s .25s cubic-bezier(.2,.7,.2,1) both; }
-.hero .btn { animation: entra 1.2s .45s cubic-bezier(.2,.7,.2,1) both; backdrop-filter: blur(4px); }
+.hero .btn { animation: entra 1.2s .45s cubic-bezier(.2,.7,.2,1) both; background: rgba(20,22,26,.18); }
 @keyframes entra { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
 
 /* ===== Archi ===== */
@@ -116,7 +116,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .vetro__pannello {
   position: relative; z-index: 2; max-width: 620px; padding: clamp(34px, 5vw, 60px); text-align: center; text-decoration: none;
   background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35); border-radius: 18px;
-  backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   transition: background .3s;
 }
 .vetro__pannello:hover { background: rgba(255,255,255,.24); }
@@ -392,11 +392,10 @@ h1, h2, h3, h4, p { margin: 0; }
    Animazioni (attive solo se il visitatore non ha chiesto
    di ridurre il movimento: lo script aggiunge la classe .anim)
    ===================================================== */
-@property --sc { syntax: "<number>"; inherits: false; initial-value: 1.18; }
 
 /* Barra di avanzamento della lettura */
 .progresso { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 150; pointer-events: none;
-  background: linear-gradient(90deg, var(--rame), var(--arancio)); transform-origin: 0 50%; transform: scaleX(0); }
+  background: linear-gradient(90deg, var(--rame), var(--arancio)); transform-origin: 0 50%; scale: 0 1; will-change: scale; }
 
 /* Header che si nasconde scendendo e torna risalendo */
 .testata { transition: background .3s, transform .4s cubic-bezier(.2,.7,.2,1); }
@@ -411,10 +410,39 @@ h1, h2, h3, h4, p { margin: 0; }
 @keyframes scorri { to { top: 100%; } }
 
 /* Parallax: le foto sono un po' più grandi del riquadro e si spostano con lo scorrimento */
-.anim [data-parallax] { transform: translate3d(0, var(--py, 0px), 0) scale(var(--sc)); will-change: transform; }
-.anim .hero__foto { animation: avvicina 2.6s cubic-bezier(.2,.7,.2,1) both; }
-@keyframes avvicina { from { --sc: 1.42; } to { --sc: 1.18; } }
-.anim .hero__testo { transform: translate3d(0, var(--ty, 0px), 0); opacity: var(--op, 1); }
+/* "scale" (avvicinamento iniziale) e "translate" (parallax) sono proprietà separate:
+   non si disturbano e la scheda grafica le anima senza ricalcolare la pagina. */
+.anim [data-parallax] { scale: 1.2; will-change: translate; }
+.anim .hero__foto, .anim .pagina-hero__foto { scale: 1.12; }
+.anim .hero__foto { animation: avvicina 1.6s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes avvicina { from { scale: 1.3; } }
+.anim .hero__testo { will-change: translate, opacity; }
+
+/* Browser moderni: parallax legato direttamente allo scorrimento, gestito dalla
+   scheda grafica (fluido anche sui telefoni). Gli altri usano lo script. */
+@supports (animation-timeline: scroll()) {
+  .anim .hero__foto {
+    animation: avvicina 1.6s cubic-bezier(.2,.7,.2,1) both, px-apertura linear both;
+    animation-timeline: auto, scroll(root);
+    animation-range: normal, 0 100vh;
+  }
+  .anim .pagina-hero__foto { animation: px-apertura linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+  @keyframes px-apertura { to { translate: 0 30vh; } }
+
+  .anim .hero__testo { animation: px-testo linear both; animation-timeline: scroll(root); animation-range: 0 75vh; }
+  @keyframes px-testo { to { translate: 0 22vh; opacity: 0; } }
+
+  /* la linea temporale è la sezione stessa (che scorre con la pagina), non la foto:
+     la sezione ritaglia la foto e per il browser sarebbe un'area di scorrimento a sé */
+  .anim .vetro { view-timeline: --sezione-vetro; }
+  .anim .contatti { view-timeline: --sezione-contatti; }
+  .anim .vetro__foto { animation: px-foto linear both; animation-timeline: --sezione-vetro; }
+  .anim .contatti__foto { animation: px-foto linear both; animation-timeline: --sezione-contatti; }
+  @keyframes px-foto { from { translate: 0 -9%; } to { translate: 0 9%; } }
+
+  .progresso { animation: avanza linear both; animation-timeline: scroll(root); }
+  @keyframes avanza { from { scale: 0 1; } to { scale: 1 1; } }
+}
 
 /* Comparsa allo scorrimento */
 .anim [data-anim] {

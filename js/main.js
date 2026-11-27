@@ -255,35 +255,49 @@ const movimentoRidotto = window.matchMedia("(prefers-reduced-motion: reduce)").m
     }
   });
 
-  // Parallax sulle foto grandi
+  // Parallax sulle foto grandi.
+  // Se il browser sa legare le animazioni allo scorrimento lo fa il CSS (più fluido);
+  // altrimenti lo calcola lo script, leggendo prima tutte le misure e poi scrivendo.
+  const parallaxCSS = CSS.supports("animation-timeline: scroll()");
   const fotoParallax = movimentoRidotto ? [] : [...document.querySelectorAll(".hero__foto, .pagina-hero__foto, .vetro__foto, .contatti__foto")];
   fotoParallax.forEach((img) => img.setAttribute("data-parallax", ""));
+  const fotoApertura = fotoParallax.filter((img) => img.matches(".hero__foto, .pagina-hero__foto"));
+  const fotoSezioni = fotoParallax.filter((img) => !fotoApertura.includes(img));
   const heroTesto = document.querySelector(".hero__testo");
 
+  let altezzaFinestra = window.innerHeight;
+  let altezzaPagina = document.documentElement.scrollHeight;
   let ultimoY = window.scrollY;
   let inAttesa = false;
+
   const aggiorna = () => {
     inAttesa = false;
     const y = window.scrollY;
-    const h = window.innerHeight;
+    const h = altezzaFinestra;
 
-    const totale = document.documentElement.scrollHeight - h;
-    barra.style.transform = `scaleX(${totale > 0 ? y / totale : 0})`;
-
-    fotoParallax.forEach((img) => {
-      const r = img.parentElement.getBoundingClientRect();
-      if (r.bottom < -100 || r.top > h + 100) return;
-      const centro = r.top + r.height / 2 - h / 2;
-      img.style.setProperty("--py", `${(-centro * 0.18).toFixed(1)}px`);
-    });
-
-    if (heroTesto && !movimentoRidotto && y < h * 1.2) {
-      heroTesto.style.setProperty("--ty", `${(y * 0.35).toFixed(1)}px`);
-      heroTesto.style.setProperty("--op", Math.max(0, 1 - y / (h * 0.7)).toFixed(3));
+    if (!parallaxCSS) {
+      // 1) letture
+      const misure = fotoSezioni.map((img) => img.parentElement.getBoundingClientRect());
+      // 2) scritture (solo proprietà che non ricalcolano la pagina)
+      const totale = altezzaPagina - h;
+      barra.style.scale = `${totale > 0 ? Math.min(1, y / totale) : 0} 1`;
+      if (y < h * 1.2) {
+        fotoApertura.forEach((img) => { img.style.translate = `0 ${(y * 0.3).toFixed(1)}px`; });
+        if (heroTesto && !movimentoRidotto) {
+          heroTesto.style.translate = `0 ${(y * 0.3).toFixed(1)}px`;
+          heroTesto.style.opacity = Math.max(0, 1 - y / (h * 0.75)).toFixed(3);
+        }
+      }
+      fotoSezioni.forEach((img, i) => {
+        const r = misure[i];
+        if (r.bottom < -100 || r.top > h + 100) return;
+        const centro = r.top + r.height / 2 - h / 2;
+        img.style.translate = `0 ${(-centro * 0.15).toFixed(1)}px`;
+      });
     }
 
     // Header: si nasconde scendendo, ricompare risalendo
-    const menuAperto = document.getElementById("menu").classList.contains("aperto");
+    const menuAperto = menu.classList.contains("aperto");
     if (!menuAperto && y > 400 && y > ultimoY + 4) testata.classList.add("nascosta");
     else if (y < ultimoY - 4 || y <= 400) testata.classList.remove("nascosta");
     ultimoY = y;
@@ -291,7 +305,12 @@ const movimentoRidotto = window.matchMedia("(prefers-reduced-motion: reduce)").m
   window.addEventListener("scroll", () => {
     if (!inAttesa) { inAttesa = true; requestAnimationFrame(aggiorna); }
   }, { passive: true });
-  window.addEventListener("resize", aggiorna);
+  window.addEventListener("resize", () => {
+    altezzaFinestra = window.innerHeight;
+    altezzaPagina = document.documentElement.scrollHeight;
+    aggiorna();
+  });
+  window.addEventListener("load", () => { altezzaPagina = document.documentElement.scrollHeight; });
   aggiorna();
 
   // Esploratore: la scheda sfuma quando cambia servizio
